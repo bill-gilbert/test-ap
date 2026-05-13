@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: test-ap
+
+management:
+  health:
+    disk-space.enabled: false
+  endpoint:
+    prometheus:
+      access: unrestricted
+    health:
+      show-components: always
+      probes.enabled: true
+      group:
+        readiness:
+          include:
+            - readinessState
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
